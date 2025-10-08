@@ -116,6 +116,10 @@ a {
     transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
 }
 
+.social-sidebar i {
+    font-size: 1.1rem;
+}
+
 .social-sidebar a:hover {
     transform: translateX(6px);
     background: var(--accent);
