@@ -4,34 +4,127 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suraj Godithi | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-Zcp2t0pW4Ya6YdEx+kt1/3uzMdGII4XESyqSeX5TR1+t0NenE2no0RvrRZtGJPD7Wua/TManIeZDV4xS9d1+Ig==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <title>Portfolio - Suraj Godithi</title>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="work.html">Work Experience</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="assignments.html">Assignments</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-    </nav>
+    <header class="site-header">
+        <div class="brand">Suraj Godithi</div>
+        <nav class="main-nav">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-    <!-- Home Section -->
-    <section id="home" class="section">
-        <div class="home-content">
-            <h1>Suraj Godithi</h1>
-            <div class="social-icons">
-                <a href="https://github.com/surajgodithi" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://linkedin.com/in/surajgodithi" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="https://instagram.com/surajgodithi" target="_blank"><i class="fab fa-instagram"></i></a>
+    <aside class="social-sidebar">
+        <a href="https://linkedin.com/in/surajgodithi" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/surajgodithi" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://instagram.com/surajgodithi" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    </aside>
+
+    <main>
+        <section id="home" class="hero section reveal">
+            <div class="hero-copy">
+                <span class="eyebrow">AI Researcher &amp; Innovator</span>
+                <h1>Designing intelligent healthcare solutions that put people first.</h1>
+                <p>I'm passionate about bridging deep learning research with real-world clinical impact. Dive into the work that's helping clinicians diagnose faster and more accurately.</p>
+                <div class="hero-actions">
+                    <a class="button primary" href="#projects">Explore Projects</a>
+                    <a class="button ghost" href="#contact">Let's collaborate</a>
+                </div>
             </div>
-        </div>
-    </section>
+            <div class="hero-visual">
+                <div class="floating-card">
+                    <h3>Latest Focus</h3>
+                    <p>Building decision support systems that make healthcare diagnostics clearer, faster, and more accessible.</p>
+                </div>
+                <div class="orb"></div>
+            </div>
+        </section>
+
+        <section id="about" class="section reveal">
+            <div class="section-intro">
+                <span class="eyebrow">About</span>
+                <h2>Hi, I'm Suraj</h2>
+                <p>I specialize in crafting thoughtful AI experiences from end to end — ideating impactful research directions, building reliable machine learning pipelines, and translating findings into engaging stories.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>What I value</h3>
+                    <p>Human-centered research, rigorous experimentation, and elegant design. Every project is anchored in measurable outcomes and ethical AI principles.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Core strengths</h3>
+                    <ul>
+                        <li>Medical imaging &amp; diagnostic modeling</li>
+                        <li>Deep learning &amp; computer vision</li>
+                        <li>Model interpretability</li>
+                        <li>Product storytelling</li>
+                    </ul>
+                </div>
+                <div class="about-card">
+                    <h3>Beyond the lab</h3>
+                    <p>Mentoring future builders, speaking at community events, and exploring how emerging tech can transform patient care journeys.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section reveal">
+            <div class="section-intro">
+                <span class="eyebrow">Projects</span>
+                <h2>Featured Work</h2>
+                <p>A curated set of initiatives where research rigor meets thoughtful product design.</p>
+            </div>
+            <div class="project-grid">
+                <article class="project-card">
+                    <div class="project-meta">Drug Repurposing Initiative</div>
+                    <h3>Drug Repurposing Intelligence Suite</h3>
+                    <p>Discovered novel therapeutic pairings by mining biomedical literature and multi-omics datasets. Streamlined hypothesis validation with explainable models that accelerate translational research.</p>
+                    <div class="project-footer">
+                        <span class="project-role">Role: Lead Research &amp; Engineering</span>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-meta">Brain Hemorrhage Detector — Owner: ey246</div>
+                    <h3>Rapid Intracranial Hemorrhage Detection</h3>
+                    <p>Developed a triage-ready imaging pipeline that flags hemorrhages within seconds using optimized 3D CNNs and uncertainty estimation, empowering clinicians with immediate, reliable insights.</p>
+                    <div class="project-footer">
+                        <span class="project-role">Highlights: Sub-second inference, interpretable overlays</span>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-meta">Brain Tumor Segmentation — Owner: Chai-T29</div>
+                    <h3>Precision Brain Tumor Mapping</h3>
+                    <p>Delivered pixel-perfect segmentation masks for complex tumor morphologies with hybrid transformer-UNet architectures, enabling personalized treatment planning at scale.</p>
+                    <div class="project-footer">
+                        <span class="project-role">Highlights: Multi-modal MRI, clinician-friendly reports</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact" class="section reveal">
+            <div class="section-intro">
+                <span class="eyebrow">Contact</span>
+                <h2>Let's Build the Future of Healthcare Together</h2>
+                <p>Whether it's research collaborations, product innovation, or speaking opportunities, I'm always excited to connect.</p>
+            </div>
+            <div class="contact-cta">
+                <a class="button primary" href="mailto:hello@surajgodithi.com">Email Me</a>
+                <p>Prefer social? Reach out through any of the links on the left.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© <span id="year"></span> Suraj Godithi. Crafted with care and curiosity.</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>
