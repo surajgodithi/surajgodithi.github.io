@@ -4,34 +4,130 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suraj Godithi | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-Zcp2t0pW4Ya6YdEx+kt1/3uzMdGII4XESyqSeX5TR1+t0NenE2no0RvrRZtGJPD7Wua/TManIeZDV4xS9d1+Ig==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <title>Portfolio - Suraj Godithi</title>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="work.html">Work Experience</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="assignments.html">Assignments</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-    </nav>
+    <header class="site-header">
+        <div class="brand">Suraj Godithi</div>
+        <nav class="main-nav">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-    <!-- Home Section -->
-    <section id="home" class="section">
-        <div class="home-content">
-            <h1>Suraj Godithi</h1>
-            <div class="social-icons">
-                <a href="https://github.com/surajgodithi" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://linkedin.com/in/surajgodithi" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="https://instagram.com/surajgodithi" target="_blank"><i class="fab fa-instagram"></i></a>
+    <aside class="social-sidebar">
+        <a href="https://linkedin.com/in/suraj-godithi" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/surajgodithi" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://instagram.com/surajgodithi" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    </aside>
+
+    <main>
+        <section id="home" class="hero section reveal">
+            <div class="hero-copy">
+                <span class="eyebrow">Biomedical ML &amp; Data Science</span>
+                <h1>Turning rigorous machine learning into tools clinicians can trust.</h1>
+                <p>I build decision-support systems that respect clinical workflows—from reproducible experimentation to interfaces that surface uncertainty. Explore the work that's helping care teams diagnose sooner and act with confidence.</p>
+                <div class="hero-actions">
+                    <a class="button primary" href="#projects">Explore Projects</a>
+                    <a class="button ghost" href="#contact">Let's collaborate</a>
+                </div>
             </div>
-        </div>
-    </section>
+            <div class="hero-visual">
+                <div class="floating-card">
+                    <h3>Latest Focus</h3>
+                    <p>Evaluating reinforcement learning for medical imaging against strong segmentation baselines to map when the trade-offs are worthwhile.</p>
+                </div>
+                <div class="orb"></div>
+            </div>
+        </section>
+
+        <section id="about" class="section reveal">
+            <div class="section-intro">
+                <span class="eyebrow">About</span>
+                <h2>Hi, I'm Suraj</h2>
+                <p>I approach biomedical AI with disciplined code, careful error analysis, and a respect for clinical context. My work blends imaging, genomics, and translational research to close the gap between computational promise and bedside impact.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>What I value</h3>
+                    <p>Aligning incentives with clinical utility, pairing every ambitious idea with a trustworthy baseline, and sharing results that make limitations obvious.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Core strengths</h3>
+                    <ul>
+                        <li>Medical imaging localization &amp; segmentation</li>
+                        <li>Reinforcement learning &amp; deep vision models</li>
+                        <li>Differential expression &amp; transcriptomics</li>
+                        <li>Transparent narratives for complex findings</li>
+                    </ul>
+                </div>
+                <div class="about-card">
+                    <h3>Beyond the lab</h3>
+                    <p>Collaborating with clinicians, mentoring builders who care about patients, and designing interfaces that keep humans in the loop.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section reveal">
+            <div class="section-intro">
+                <span class="eyebrow">Projects</span>
+                <h2>Featured Work</h2>
+                <p>Each project balances experimental ambition with safeguards that clinicians can rely on.</p>
+            </div>
+            <div class="project-grid">
+                <a class="project-card" href="https://github.com/surajgodithi/drug-repurposing-cmap" target="_blank" rel="noopener">
+                    <div class="project-meta">Drug Repurposing Initiative</div>
+                    <h3>CMap-Driven Drug Repurposing for Colorectal Cancer</h3>
+                    <p>Led paired tumor–normal transcriptomic analysis (GSE142279) to surface 2,882 dysregulated genes and score compounds in the Connectivity Map. Triaged candidates like rigosertib against clinical evidence to focus on therapeutically viable leads.</p>
+                    <div class="project-footer">
+                        <span class="project-role">Focus: Differential expression, translational validation</span>
+                        <span aria-hidden="true">↗</span>
+                    </div>
+                </a>
+                <a class="project-card" href="https://github.com/ey246/brain_hemorrhage" target="_blank" rel="noopener">
+                    <div class="project-meta">Brain Hemorrhage Localization</div>
+                    <h3>Reinforcement Learning for CT Hemorrhage Bounding</h3>
+                    <p>Co-developed a Deep Q-Network that iteratively adjusts bounding boxes using VGG16 features, benchmarked against a U-Net segmentation baseline, and analyzed where RL precision fell short of clinical safety thresholds.</p>
+                    <div class="project-footer">
+                        <span class="project-role">Focus: Reward design, clinician-aligned metrics</span>
+                        <span aria-hidden="true">↗</span>
+                    </div>
+                </a>
+                <a class="project-card" href="https://github.com/Chai-T29/Brain_Tumor_Segmentation" target="_blank" rel="noopener">
+                    <div class="project-meta">Brain Tumor Localization</div>
+                    <h3>Double &amp; Dueling DQN for MRI Tumor Search</h3>
+                    <p>Investigating how Double and Dueling Deep Q-Networks can localize tumors with coarse supervision, comparing sample efficiency and stability against standard detectors to map when RL beats segmentation-first approaches.</p>
+                    <div class="project-footer">
+                        <span class="project-role">Focus: Sample efficiency, safety guardrails</span>
+                        <span aria-hidden="true">↗</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section id="contact" class="section reveal">
+            <div class="section-intro">
+                <span class="eyebrow">Contact</span>
+                <h2>Let's Build the Future of Healthcare Together</h2>
+                <p>Whether it's research collaborations, product innovation, or speaking opportunities, I'm always excited to connect.</p>
+            </div>
+            <div class="contact-cta">
+                <a class="button primary" href="mailto:hello@surajgodithi.com">Email Me</a>
+                <p>Prefer social? Reach out through any of the links on the left.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© <span id="year"></span> Suraj Godithi. Crafted with care and curiosity.</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>
