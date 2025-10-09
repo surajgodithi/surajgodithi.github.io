@@ -23,17 +23,17 @@
     </header>
 
     <aside class="social-sidebar">
-        <a href="https://linkedin.com/in/surajgodithi" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-        <a href="https://github.com/surajgodithi" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://instagram.com/surajgodithi" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://linkedin.com/in/suraj-godithi" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+        <a href="https://github.com/surajgodithi" target="_blank" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+        <a href="https://instagram.com/surajgodithi" target="_blank" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
     </aside>
 
     <main>
         <section id="home" class="hero section reveal">
             <div class="hero-copy">
-                <span class="eyebrow">AI Researcher &amp; Innovator</span>
-                <h1>Designing intelligent healthcare solutions that put people first.</h1>
-                <p>I'm passionate about bridging deep learning research with real-world clinical impact. Dive into the work that's helping clinicians diagnose faster and more accurately.</p>
+                <span class="eyebrow">Clinical machine learning researcher &amp; builder</span>
+                <h1>Designing decision systems that help clinicians act sooner.</h1>
+                <p>I combine reinforcement learning, segmentation baselines, and genomics analytics to turn messy healthcare data into reproducible tools. Explore how disciplined experimentation translates into clinical signal.</p>
                 <div class="hero-actions">
                     <a class="button primary" href="#projects">Explore Projects</a>
                     <a class="button ghost" href="#contact">Let's collaborate</a>
@@ -52,25 +52,25 @@
             <div class="section-intro">
                 <span class="eyebrow">About</span>
                 <h2>Hi, I'm Suraj</h2>
-                <p>I specialize in crafting thoughtful AI experiences from end to end — ideating impactful research directions, building reliable machine learning pipelines, and translating findings into engaging stories.</p>
+                <p>I build healthcare AI that respects both the data nuance and the people behind it. From Minecraft mods to medical imaging RL, I've chased the loop of hypothesis, feedback, and refinement to craft honest, deployable models.</p>
             </div>
             <div class="about-grid">
                 <div class="about-card">
-                    <h3>What I value</h3>
-                    <p>Human-centered research, rigorous experimentation, and elegant design. Every project is anchored in measurable outcomes and ethical AI principles.</p>
+                    <h3>What guides my work</h3>
+                    <p>Aligning rewards with clinical utility, choosing strong baselines, and surfacing uncertainty early so clinicians can trust the signal—not hype.</p>
                 </div>
                 <div class="about-card">
-                    <h3>Core strengths</h3>
+                    <h3>How I build</h3>
                     <ul>
-                        <li>Medical imaging &amp; diagnostic modeling</li>
-                        <li>Deep learning &amp; computer vision</li>
-                        <li>Model interpretability</li>
-                        <li>Product storytelling</li>
+                        <li>Patient-level splits, thorough error analysis, and reproducible runs</li>
+                        <li>Medical imaging pipelines grounded in segmentation baselines</li>
+                        <li>Genomics workflows that integrate expression, literature, and safety context</li>
+                        <li>Storytelling that translates model behavior into actionable insights</li>
                     </ul>
                 </div>
                 <div class="about-card">
-                    <h3>Beyond the lab</h3>
-                    <p>Mentoring future builders, speaking at community events, and exploring how emerging tech can transform patient care journeys.</p>
+                    <h3>Currently exploring</h3>
+                    <p>Dueling and Double DQN for tumor localization, benchmarking RL against segmentation, and mapping where annotation cost tradeoffs truly pay off.</p>
                 </div>
             </div>
         </section>
@@ -82,30 +82,45 @@
                 <p>A curated set of initiatives where research rigor meets thoughtful product design.</p>
             </div>
             <div class="project-grid">
-                <article class="project-card">
-                    <div class="project-meta">Drug Repurposing Initiative</div>
-                    <h3>Drug Repurposing Intelligence Suite</h3>
-                    <p>Discovered novel therapeutic pairings by mining biomedical literature and multi-omics datasets. Streamlined hypothesis validation with explainable models that accelerate translational research.</p>
+                <a class="project-card" href="https://github.com/surajgodithi/drug-repurposing-cmap" target="_blank" rel="noopener noreferrer">
+                    <div class="project-meta">Genomics · Drug Repurposing</div>
+                    <h3>Connectivity Map Drug Repurposing</h3>
+                    <p>Led differential expression on paired colorectal tumor/normal RNA-seq (GSE142279) to surface compounds predicted to reverse the tumor signature via Connectivity Map.</p>
+                    <ul class="project-highlights">
+                        <li>Identified 2,882 dysregulated genes and prioritized agents such as rigosertib for follow-up review.</li>
+                        <li>Cross-checked candidates against clinical literature and packaged a reproducible, QC'd analysis pipeline.</li>
+                    </ul>
                     <div class="project-footer">
-                        <span class="project-role">Role: Lead Research &amp; Engineering</span>
+                        <span class="project-role">Role: Lead analysis &amp; pipeline engineering</span>
+                        <span class="project-cta" aria-hidden="true">View project ↗</span>
                     </div>
-                </article>
-                <article class="project-card">
-                    <div class="project-meta">Brain Hemorrhage Detector — Owner: ey246</div>
-                    <h3>Rapid Intracranial Hemorrhage Detection</h3>
-                    <p>Developed a triage-ready imaging pipeline that flags hemorrhages within seconds using optimized 3D CNNs and uncertainty estimation, empowering clinicians with immediate, reliable insights.</p>
+                </a>
+                <a class="project-card" href="https://github.com/ey246/brain_hemorrhage" target="_blank" rel="noopener noreferrer">
+                    <div class="project-meta">Medical Imaging · Reinforcement Learning</div>
+                    <h3>Reinforcement Learning for Hemorrhage Localization</h3>
+                    <p>Framed intracranial hemorrhage localization as a Deep Q-Network agent that iteratively adjusts bounding boxes with VGG16 features, benchmarked against a U-Net segmentation baseline.</p>
+                    <ul class="project-highlights">
+                        <li>Documented how the agent often found the lesion but drew clinically unsafe boxes, motivating reward redesign.</li>
+                        <li>Demonstrated the steadier U-Net baseline and mapped its failure cases to guide subsequent RL tweaks.</li>
+                    </ul>
                     <div class="project-footer">
-                        <span class="project-role">Highlights: Sub-second inference, interpretable overlays</span>
+                        <span class="project-role">Role: Reinforcement learning research &amp; evaluation</span>
+                        <span class="project-cta" aria-hidden="true">View project ↗</span>
                     </div>
-                </article>
-                <article class="project-card">
-                    <div class="project-meta">Brain Tumor Segmentation — Owner: Chai-T29</div>
-                    <h3>Precision Brain Tumor Mapping</h3>
-                    <p>Delivered pixel-perfect segmentation masks for complex tumor morphologies with hybrid transformer-UNet architectures, enabling personalized treatment planning at scale.</p>
+                </a>
+                <a class="project-card" href="https://github.com/Chai-T29/Brain_Tumor_Segmentation" target="_blank" rel="noopener noreferrer">
+                    <div class="project-meta">Medical Imaging · Double &amp; Dueling DQN</div>
+                    <h3>Double &amp; Dueling DQN for Brain Tumor Search</h3>
+                    <p>Exploring how Double and Dueling DQN variants trade coarse bounding-box labels for localization performance on brain MRI compared with standard detectors.</p>
+                    <ul class="project-highlights">
+                        <li>Benchmarking RL policies against segmentation and detection baselines to map when annotation savings are worth the instability.</li>
+                        <li>Designing evaluation tooling that surfaces uncertainty and failure modes early for clinical review.</li>
+                    </ul>
                     <div class="project-footer">
-                        <span class="project-role">Highlights: Multi-modal MRI, clinician-friendly reports</span>
+                        <span class="project-role">Role: RL lead &amp; evaluation design</span>
+                        <span class="project-cta" aria-hidden="true">View project ↗</span>
                     </div>
-                </article>
+                </a>
             </div>
         </section>
 
