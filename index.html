@@ -48,10 +48,10 @@
       <p class="lead">HER2 in breast tumors is patchy, and for some drugs the pattern matters, not only the amount. Can a model predict the patches from an ordinary H&amp;E slide?</p>
       <div class="slider">
         <label for="mix">Scatter the patches</label>
-        <input id="mix" type="range" min="0" max="100" value="0">
+        <input id="mix" type="range" min="0" max="1000" value="0" autocomplete="off">
         <dl>
-          <div><dt>Average stain</dt><dd id="mix-mean">0.00</dd></div>
-          <div><dt>Clumpiness (Moran’s I)</dt><dd id="mix-moran">0.00</dd></div>
+          <div><dt>Average stain</dt><dd id="mix-mean">0.15</dd></div>
+          <div><dt>Clumpiness (Moran’s I)</dt><dd id="mix-moran">0.75</dd></div>
         </dl>
       </div>
       <p>We added clumpiness to the training loss. It helped on validation, but on five held-out cases it didn’t reliably beat the same model without it. Simple baselines still won on most measures.</p>
@@ -132,8 +132,9 @@
 <section id="scans" class="stain ct flip">
   <div class="stage">
     <div class="copy">
-      <h2>Can you box the bleed?</h2>
-      <p class="lead">I helped train agents that search brain scans by nudging a box, one move at a time. You get the same nine moves.</p>
+      <h2>Finding bleeds and tumors</h2>
+      <p class="lead">Two reinforcement learning projects, where a model learns by trial and error to find the problem on a brain scan.</p>
+      <p>For bleeds, a DQN moves a box one step at a time. For tumors, TD3 reshapes a 32-sided outline until it fits. Here are the bleed model’s nine moves, so you can try it yourself.</p>
       <div class="pad" role="group" aria-label="Box controls">
         <button type="button" data-act="left">Left</button>
         <button type="button" data-act="up">Up</button>
@@ -146,12 +147,12 @@
         <button type="button" data-act="stop" class="go">Stop here</button>
       </div>
       <p class="say" id="scan-say" aria-live="polite">Fit the box tightly around the bright patch, then stop.</p>
-      <p>Our bleed-finding agent often landed on the right spot but drew boxes you couldn’t safely use in a clinic. A standard U-Net was steadier.</p>
-      <p class="links"><a href="https://github.com/ey246/brain_hemorrhage">Brain bleeds, with Eric Yang</a><a href="https://github.com/Chai-T29/Brain_Tumor_Segmentation">Brain tumors, with Chaitanya Tatipigari</a></p>
+      <p>The DQN often landed on the right spot but drew boxes you couldn’t safely use in a clinic. A standard U-Net was steadier.</p>
+      <p class="links"><a href="https://github.com/ey246/brain_hemorrhage">Brain bleeds (DQN), with Eric Yang</a><a href="https://github.com/Chai-T29/Brain_Tumor_Segmentation/tree/suraj-continuous">Brain tumors (TD3), with Chaitanya Tatipigari</a></p>
     </div>
     <div class="fig" id="scan">
       <div id="truth" hidden></div>
-      <div id="agent"></div>
+      <div id="guess"></div>
       <span class="note">Drawn scan, not a patient</span>
     </div>
   </div>
