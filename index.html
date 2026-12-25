@@ -1,146 +1,180 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suraj Godithi | Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-Zcp2t0pW4Ya6YdEx+kt1/3uzMdGII4XESyqSeX5TR1+t0NenE2no0RvrRZtGJPD7Wua/TManIeZDV4xS9d1+Ig==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suraj Godithi</title>
+<meta name="description" content="Suraj Godithi works on drug target discovery with machine learning: computational pathology, single-cell perturbation models and drug repurposing.">
+<meta property="og:title" content="Suraj Godithi">
+<meta property="og:description" content="Machine learning for drug target discovery. 13,922 genes, rearranged into every project.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f5bfd0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='15' ry='14' fill='%23f5bfd0'/%3E%3Cellipse cx='18' cy='15' rx='8' ry='7' fill='%232a1763'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/main.js"></script>
 </head>
 <body>
-    <header class="site-header">
-        <div class="brand">Suraj Godithi</div>
-        <nav class="main-nav">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+<a class="skip" href="#her2">Skip to projects</a>
+<canvas id="slide" aria-hidden="true"></canvas>
 
-    <aside class="social-sidebar">
-        <a href="https://linkedin.com/in/suraj-godithi" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
-        <a href="https://github.com/surajgodithi" target="_blank" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
-        <a href="https://instagram.com/surajgodithi" target="_blank" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
-    </aside>
+<header id="bar">
+  <a class="me" href="#top">Suraj Godithi</a>
+  <nav aria-label="Main">
+    <a href="#her2">Projects</a>
+    <a href="#about">About</a>
+    <a href="https://github.com/surajgodithi">GitHub</a>
+  </nav>
+</header>
 
-    <main>
-        <section id="home" class="hero section reveal">
-            <div class="hero-copy">
-                <span class="eyebrow">Clinical machine learning researcher &amp; builder</span>
-                <h1>Designing decision systems that help clinicians act sooner.</h1>
-                <p>I combine reinforcement learning, segmentation baselines, and genomics analytics to turn messy healthcare data into reproducible tools. Explore how disciplined experimentation translates into clinical signal.</p>
-                <div class="hero-actions">
-                    <a class="button primary" href="#projects">Explore Projects</a>
-                    <a class="button ghost" href="#contact">Let's collaborate</a>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="floating-card">
-                    <h3>Latest Focus</h3>
-                    <p>Building decision support systems that make healthcare diagnostics clearer, faster, and more accessible.</p>
-                </div>
-                <div class="orb"></div>
-            </div>
-        </section>
+<main>
+<section id="top" class="stain he hero">
+  <div class="stage">
+    <div class="fig" aria-hidden="true"></div>
+    <h1 aria-label="Suraj Godithi"><span>Suraj</span><span>Godithi</span></h1>
+    <div class="intro">
+      <p class="lead">I work on drug target discovery, with a soft spot for pathology images.</p>
+      <p>My name here is 13,922 dots. Each one is a gene from my colorectal cancer analysis, and the same dots rebuild every project below. Push them around, or tap to send a shock through them.</p>
+    </div>
+  </div>
+</section>
 
-        <section id="about" class="section reveal">
-            <div class="section-intro">
-                <span class="eyebrow">About</span>
-                <h2>Hi, I'm Suraj</h2>
-                <p>I build healthcare AI that respects both the data nuance and the people behind it. From Minecraft mods to medical imaging RL, I've chased the loop of hypothesis, feedback, and refinement to craft honest, deployable models.</p>
-            </div>
-            <div class="about-grid">
-                <div class="about-card">
-                    <h3>What guides my work</h3>
-                    <p>Aligning rewards with clinical utility, choosing strong baselines, and surfacing uncertainty early so clinicians can trust the signal—not hype.</p>
-                </div>
-                <div class="about-card">
-                    <h3>How I build</h3>
-                    <ul>
-                        <li>Patient-level splits, thorough error analysis, and reproducible runs</li>
-                        <li>Medical imaging pipelines grounded in segmentation baselines</li>
-                        <li>Genomics workflows that integrate expression, literature, and safety context</li>
-                        <li>Storytelling that translates model behavior into actionable insights</li>
-                    </ul>
-                </div>
-                <div class="about-card">
-                    <h3>Currently exploring</h3>
-                    <p>Dueling and Double DQN for tumor localization, benchmarking RL against segmentation, and mapping where annotation cost tradeoffs truly pay off.</p>
-                </div>
-            </div>
-        </section>
+<section id="her2" class="stain ihc flip">
+  <div class="stage">
+    <div class="copy">
+      <h2>Same average, different tumor</h2>
+      <p class="lead">HER2 in breast tumors is patchy, and for some drugs the pattern matters, not only the amount. Can a model predict the patches from an ordinary H&amp;E slide?</p>
+      <div class="slider">
+        <label for="mix">Scatter the patches</label>
+        <input id="mix" type="range" min="0" max="100" value="0">
+        <dl>
+          <div><dt>Average stain</dt><dd id="mix-mean">0.00</dd></div>
+          <div><dt>Clumpiness (Moran’s I)</dt><dd id="mix-moran">0.00</dd></div>
+        </dl>
+      </div>
+      <p>We added clumpiness to the training loss. It helped on validation, but on five held-out cases it didn’t reliably beat the same model without it. Simple baselines still won on most measures.</p>
+      <p class="fine">Trained on the public HER2match dataset. Stanford CS 230 project with Tuhin Chatterjee.</p>
+      <p class="links"><a href="https://github.com/surajgodithi/her2-patchiness">HER2 patchiness on GitHub</a><a href="https://github.com/surajgodithi/her2-patchiness/blob/HEAD/report/her2-patchiness-report.pdf">Read the report</a></p>
+    </div>
+    <div class="fig"><span class="note">Drawn map, 14 × 14 like the models’ output</span></div>
+  </div>
+</section>
 
-        <section id="projects" class="section reveal">
-            <div class="section-intro">
-                <span class="eyebrow">Projects</span>
-                <h2>Featured Work</h2>
-                <p>A curated set of initiatives where research rigor meets thoughtful product design.</p>
-            </div>
-            <div class="project-grid">
-                <a class="project-card" href="https://github.com/surajgodithi/drug-repurposing-cmap" target="_blank" rel="noopener noreferrer">
-                    <div class="project-meta">Genomics · Drug Repurposing</div>
-                    <h3>Connectivity Map Drug Repurposing</h3>
-                    <p>Led differential expression on paired colorectal tumor/normal RNA-seq (GSE142279) to surface compounds predicted to reverse the tumor signature via Connectivity Map.</p>
-                    <ul class="project-highlights">
-                        <li>Identified 2,882 dysregulated genes and prioritized agents such as rigosertib for follow-up review.</li>
-                        <li>Cross-checked candidates against clinical literature and packaged a reproducible, QC'd analysis pipeline.</li>
-                    </ul>
-                    <div class="project-footer">
-                        <span class="project-role">Role: Lead analysis &amp; pipeline engineering</span>
-                        <span class="project-cta" aria-hidden="true">View project ↗</span>
-                    </div>
-                </a>
-                <a class="project-card" href="https://github.com/ey246/brain_hemorrhage" target="_blank" rel="noopener noreferrer">
-                    <div class="project-meta">Medical Imaging · Reinforcement Learning</div>
-                    <h3>Reinforcement Learning for Hemorrhage Localization</h3>
-                    <p>Framed intracranial hemorrhage localization as a Deep Q-Network agent that iteratively adjusts bounding boxes with VGG16 features, benchmarked against a U-Net segmentation baseline.</p>
-                    <ul class="project-highlights">
-                        <li>Documented how the agent often found the lesion but drew clinically unsafe boxes, motivating reward redesign.</li>
-                        <li>Demonstrated the steadier U-Net baseline and mapped its failure cases to guide subsequent RL tweaks.</li>
-                    </ul>
-                    <div class="project-footer">
-                        <span class="project-role">Role: Reinforcement learning research &amp; evaluation</span>
-                        <span class="project-cta" aria-hidden="true">View project ↗</span>
-                    </div>
-                </a>
-                <a class="project-card" href="https://github.com/Chai-T29/Brain_Tumor_Segmentation" target="_blank" rel="noopener noreferrer">
-                    <div class="project-meta">Medical Imaging · Double &amp; Dueling DQN</div>
-                    <h3>Double &amp; Dueling DQN for Brain Tumor Search</h3>
-                    <p>Exploring how Double and Dueling DQN variants trade coarse bounding-box labels for localization performance on brain MRI compared with standard detectors.</p>
-                    <ul class="project-highlights">
-                        <li>Benchmarking RL policies against segmentation and detection baselines to map when annotation savings are worth the instability.</li>
-                        <li>Designing evaluation tooling that surfaces uncertainty and failure modes early for clinical review.</li>
-                    </ul>
-                    <div class="project-footer">
-                        <span class="project-role">Role: RL lead &amp; evaluation design</span>
-                        <span class="project-cta" aria-hidden="true">View project ↗</span>
-                    </div>
-                </a>
-            </div>
-        </section>
+<section id="pertflow" class="stain if">
+  <div class="stage">
+    <div class="copy">
+      <h2>Every cell reacts differently</h2>
+      <p class="lead">PertFlow predicts how a whole population of cells responds when you turn one gene down, including genes it never saw in training.</p>
+      <div class="pick" role="group" aria-label="Which prediction to show">
+        <button type="button" data-mode="start">Before</button>
+        <button type="button" data-mode="same">Same shift for all</button>
+        <button type="button" data-mode="flow" aria-pressed="true">PertFlow</button>
+      </div>
+      <p class="say" id="pert-say" aria-live="polite"></p>
+      <div class="bars">
+        <p>Distance from the real cells, on 366 unseen knockdowns. Shorter is better.</p>
+        <div class="bar hot" style="--v:.548"><span>PertFlow</span><i></i><b>0.548</b></div>
+        <div class="bar" style="--v:.593"><span>Same shift (ridge)</span><i></i><b>0.593</b></div>
+      </div>
+      <p class="fine">It still underestimates the strongest responses. Tested on one leukemia cell line. Built with Tuhin Chatterjee.</p>
+      <p class="links"><a href="https://github.com/surajgodithi/pertflow">PertFlow on GitHub</a></p>
+    </div>
+    <div class="fig">
+      <span class="tag" style="left:29%;top:88%">Cells before</span>
+      <span class="tag" id="pert-tag" style="left:73%;top:10%">Predicted after</span>
+      <span class="note">Illustration, not real data</span>
+    </div>
+  </div>
+</section>
 
-        <section id="contact" class="section reveal">
-            <div class="section-intro">
-                <span class="eyebrow">Contact</span>
-                <h2>Let's Build the Future of Healthcare Together</h2>
-                <p>Whether it's research collaborations, product innovation, or speaking opportunities, I'm always excited to connect.</p>
-            </div>
-            <div class="contact-cta">
-                <a class="button primary" href="mailto:hello@surajgodithi.com">Email Me</a>
-                <p>Prefer social? Reach out through any of the links on the left.</p>
-            </div>
-        </section>
-    </main>
+<section id="lung" class="stain pap flip">
+  <div class="stage">
+    <div class="copy">
+      <h2>Twenty hits, zero overlap</h2>
+      <p class="lead">I fine-tuned Geneformer, a model of gene expression, on lung cancer cells, then deleted genes inside the model to see which ones pushed a malignant cell back toward normal.</p>
+      <p>None of its 20 significant hits was among the 21 genes that lung cancer cells selectively need to survive. The model reads a cell’s state well. Picking a drug target still takes causal data.</p>
+      <p class="say boxed" id="lung-say" aria-live="polite">Pick a gene to see the evidence behind it.</p>
+      <p class="fine">9,008 malignant cells from 8 held-out patients. 299 genes tested.</p>
+      <p class="links"><a href="https://github.com/surajgodithi/luad-target-discovery">Lung target discovery on GitHub</a></p>
+    </div>
+    <div class="fig cells">
+      <div class="cell model"><p><b>20</b> the model picked</p><div class="genes" id="model-genes"></div></div>
+      <div class="cell need"><p><b>21</b> the cancer needs</p><div class="genes" id="need-genes"></div></div>
+    </div>
+  </div>
+</section>
 
-    <footer class="site-footer">
-        <p>© <span id="year"></span> Suraj Godithi. Crafted with care and curiosity.</p>
-    </footer>
+<section id="repurposing" class="stain tri">
+  <div class="stage">
+    <div class="copy">
+      <h2>The dots in their real places</h2>
+      <p class="lead">This is the actual data: 13,922 genes, compared between tumor and healthy tissue from the same 20 colorectal cancer patients.</p>
+      <p>2,882 of them were clearly out of line. I matched that pattern against the Connectivity Map to find known compounds that push genes the opposite way.</p>
+      <ul class="hits">
+        <li><b>Ingenol</b><span>−97.4</span></li>
+        <li><b>Rigosertib</b><span>−96.4</span></li>
+        <li><b>Vinorelbine</b><span>−95.2</span></li>
+      </ul>
+      <p class="fine">Connectivity scores for three of the ten strongest matches. −100 is the strongest reversal. These are leads from a computer, not treatment advice.</p>
+      <p class="links"><a href="https://github.com/surajgodithi/drug-repurposing-cmap">Drug repurposing on GitHub</a></p>
+    </div>
+    <div class="fig" id="volcano">
+      <span class="axis l">Lower in tumor</span>
+      <span class="axis r">Higher in tumor</span>
+      <span class="note top">Higher up means more certain. Point at any dot.</span>
+      <div id="tip" role="status" hidden></div>
+    </div>
+  </div>
+</section>
 
-    <script src="script.js"></script>
+<section id="scans" class="stain ct flip">
+  <div class="stage">
+    <div class="copy">
+      <h2>Can you box the bleed?</h2>
+      <p class="lead">I helped train agents that search brain scans by nudging a box, one move at a time. You get the same nine moves.</p>
+      <div class="pad" role="group" aria-label="Box controls">
+        <button type="button" data-act="left">Left</button>
+        <button type="button" data-act="up">Up</button>
+        <button type="button" data-act="down">Down</button>
+        <button type="button" data-act="right">Right</button>
+        <button type="button" data-act="in">Zoom in</button>
+        <button type="button" data-act="out">Zoom out</button>
+        <button type="button" data-act="thin">Narrower</button>
+        <button type="button" data-act="short">Shorter</button>
+        <button type="button" data-act="stop" class="go">Stop here</button>
+      </div>
+      <p class="say" id="scan-say" aria-live="polite">Fit the box tightly around the bright patch, then stop.</p>
+      <p>Our bleed-finding agent often landed on the right spot but drew boxes you couldn’t safely use in a clinic. A standard U-Net was steadier.</p>
+      <p class="links"><a href="https://github.com/ey246/brain_hemorrhage">Brain bleeds, with Eric Yang</a><a href="https://github.com/Chai-T29/Brain_Tumor_Segmentation">Brain tumors, with Chaitanya Tatipigari</a></p>
+    </div>
+    <div class="fig" id="scan">
+      <div id="truth" hidden></div>
+      <div id="agent"></div>
+      <span class="note">Drawn scan, not a patient</span>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="stain eos">
+  <div class="stage">
+    <div class="copy">
+      <h2>Hi, I’m Suraj</h2>
+      <p class="lead">I work on target discovery as a whole. The part that interests me most is imaging and computational pathology: what a model can learn from a picture of tissue.</p>
+      <p>I studied data science at Boston University. I like held-out tests, simple baselines that are hard to beat, and saying so when the model loses.</p>
+      <p class="links big"><a href="https://linkedin.com/in/suraj-godithi">Message me on LinkedIn</a><a href="https://github.com/surajgodithi">See all my code</a></p>
+      <h3>Smaller things</h3>
+      <ul class="more">
+        <li><a href="https://github.com/surajgodithi/medical-daily-demo">Medical Daily</a><span>Turns new PubMed papers into short audio episodes</span></li>
+        <li><a href="https://github.com/surajgodithi/Neural-Network-Visualization">Neural network visualizer</a><span>Watch a small network learn its decision boundary</span></li>
+        <li><a href="https://github.com/surajgodithi/Logistic-Regression-Experiments">Logistic regression experiments</a><span>What happens to a classifier as two clusters pull apart</span></li>
+      </ul>
+      <p class="fine">Each section of this page borrows its colors from a way of looking at cells or tissue: H&amp;E, fluorescence, Papanicolaou, HER2 staining, trichrome and CT.</p>
+    </div>
+    <div class="fig" aria-hidden="true"></div>
+  </div>
+</section>
+</main>
 </body>
 </html>
