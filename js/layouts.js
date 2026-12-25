@@ -183,21 +183,20 @@ const clumped = (() => {
   return v;
 })();
 
-const swaps = (() => {
-  const r = rng(230);
-  const list = [];
-  for (let i = GRID * GRID - 1; i > 0; i--) list.push([i, Math.floor(r() * (i + 1))]);
-  // Swap in random order so a half-moved slider looks half-mixed everywhere.
-  return list.map((s) => [r(), s]).sort((a, b) => a[0] - b[0]).map((s) => s[1]);
-})();
-
-// scattered[k] = the square that original square k ends up in when fully mixed
-const scattered = (() => {
-  const at = Array.from({ length: GRID * GRID }, (_, i) => i);
-  swaps.forEach(([a, b]) => ([at[a], at[b]] = [at[b], at[a]]));
-  const place = [];
-  at.forEach((k, square) => (place[k] = square));
-  return place;
+// Every square trades places with one partner, so any set of finished trades still fills the grid.
+// partner[k] = the square that k swaps with; turn[k] = when that swap comes up, from 0 to 1.
+const { partner, turn } = (() => {
+  const r = rng(1242); // a shuffle that breaks up all three patches
+  const order = Array.from({ length: GRID * GRID }, (_, i) => [r(), i]).sort((a, b) => a[0] - b[0]).map((s) => s[1]);
+  const partner = [];
+  const turn = [];
+  for (let i = 0; i < order.length; i += 2) {
+    const [a, b] = [order[i], order[i + 1]];
+    partner[a] = b;
+    partner[b] = a;
+    turn[a] = turn[b] = (i + 2) / order.length;
+  }
+  return { partner, turn };
 })();
 
 // Global Moran's I, queen neighbours, row-standardised weights (as in the project).
@@ -238,12 +237,11 @@ export function patchLayout(n, w, h) {
   const pale = hex('#8fa5d6');
   const tan = hex('#b8692a');
   const deep = hex('#4a200c');
-  const wait = clumped.map(() => r() * 0.5);
   const points = Array.from({ length: n }, (_, i) => {
     const q = Math.floor(i / per) % (GRID * GRID);
     const j = i % per;
     const v = clumped[q];
-    const s = scattered[q];
+    const s = partner[q];
     // Evenly spread points inside the square (an R2 sequence, started somewhere different each time)
     const jx = (q * 0.37 + j * 0.7548777) % 1;
     const jy = (q * 0.71 + j * 0.5698403) % 1;
@@ -251,23 +249,60 @@ export function patchLayout(n, w, h) {
     const size = (cell / k) * (v < 0.08 ? 0.65 + r() * 0.4 : 1.15 + v * 0.6);
     const p = [x0 + ((q % GRID) + jx) * cell, y0 + (((q / GRID) | 0) + jy) * cell, size, c, v < 0.08 ? 0.75 : 0.95];
     p.end = [x0 + ((s % GRID) + jx) * cell, y0 + (((s / GRID) | 0) + jy) * cell];
-    p.wait = wait[q] + r() * 0.12;
+    p.turn = turn[q];
+    p.wait = turn[q] * 0.8 + r() * 0.05;
     p.stain = v;
     return p;
   });
   return Object.assign(points, { x0, y0, cell, per });
 }
 
-// Put every dot exactly where the slider says, and measure the stain in each square as it stands.
-export function scatterPatches(points, order, amount, pos) {
+// How far along its swap (0 to 1) the slider alone would put a dot.
+function driven(p, amount) {
+  const t = clamp((amount - p.wait) / 0.15, 0, 1);
+  return t * t * (3 - 2 * t);
+}
+
+// Where a dot should be now. Sliding right (dir 1) only ever moves dots forward, sliding left (dir -1)
+// only back, and at rest (dir 0) they stay at `base`, which is one end of the swap or the other.
+function goal(p, amount, dir) {
+  if (!dir) return p.base;
+  return dir > 0 ? Math.max(p.base, driven(p, amount)) : Math.min(p.base, driven(p, amount));
+}
+
+// Start sliding in a direction. `gap` is how far each dot is from its goal, to be closed smoothly.
+export function startSlide(points, amount, dir, wasResting) {
+  for (const p of points) {
+    if (!wasResting) p.base = p.at;
+    p.gap = p.at - goal(p, amount, dir);
+  }
+}
+
+// Stop sliding: any swap that is partway carries on, in the direction it was going, until it is done.
+export function finishSwaps(points, dir) {
+  const from = dir > 0 ? 0 : 1;
+  const begun = new Set(points.filter((p) => p.at !== from).map((p) => p.turn));
+  for (const p of points) {
+    p.base = begun.has(p.turn) ? 1 - from : from;
+    p.gap = p.at - p.base;
+  }
+}
+
+// Set up new points at rest, keeping the pattern the old ones showed (after a resize, say).
+export function restPatches(points, amount, dir, old) {
+  points.forEach((p, i) => (p.at = old ? old[i].at : driven(p, amount)));
+  finishSwaps(points, dir);
+}
+
+// Place every dot with `left` (1 to 0) of its gap still to close, and measure the stain in each square as it stands.
+export function placePatches(points, order, amount, dir, left, pos) {
   const { x0, y0, cell, per } = points;
   const map = new Array(GRID * GRID).fill(0);
   order.forEach((k, i) => {
     const p = points[k];
-    const t = clamp((amount - p.wait) / 0.38, 0, 1);
-    const e = t * t * (3 - 2 * t);
-    const x = p[0] + (p.end[0] - p[0]) * e;
-    const y = p[1] + (p.end[1] - p[1]) * e;
+    p.at = clamp(goal(p, amount, dir) + (left && p.gap * left), 0, 1);
+    const x = p[0] + (p.end[0] - p[0]) * p.at;
+    const y = p[1] + (p.end[1] - p[1]) * p.at;
     pos[i * 3] = x;
     pos[i * 3 + 1] = y;
     const gx = clamp(Math.floor((x - x0) / cell + 1e-6), 0, GRID - 1);

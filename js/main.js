@@ -1,6 +1,6 @@
 import { createRenderer } from './gl.js';
 import {
-  flowOrder, pack, nameLayout, scatterLayout, cellsLayout, twoCellsLayout, patchLayout, scatterPatches, moran,
+  flowOrder, pack, nameLayout, scatterLayout, cellsLayout, twoCellsLayout, patchLayout, restPatches, startSlide, finishSwaps, placePatches, moran,
   volcanoLayout, volcanoAt, newLesion, scanLayout, capsuleLayout,
 } from './layouts.js';
 
@@ -29,6 +29,8 @@ const sections = $$('.stain').map((el) => {
 const section = (id) => sections.find((s) => s.id === id);
 
 const view = { pert: 'flow', mix: $('#mix').value / 1000, lesion: newLesion(() => 0.62) };
+// The HER2 slider: which way it is going (1 or -1), how far it got that way, and any catching up the dots have to do.
+const mix = { resting: true, dir: 1, far: 0, start: 0, ms: 0, timer: 0 };
 let genes = [];
 let renderer = null;
 let N = 0;
@@ -58,8 +60,10 @@ function build(id) {
   s.order = flowOrder(pts);
   s.now = pack(pts, s.order);
   if (id === 'her2') {
+    restPatches(pts, view.mix, mix.dir, s.points);
     s.points = pts;
-    scatter();
+    Object.assign(mix, { resting: true, ms: 0 });
+    drawMix(performance.now());
     return;
   }
   s.tween = null;
@@ -124,7 +128,10 @@ function frame(now) {
   let t = clamp((p - 0.06) / 0.86, 0, 1);
   if (calm.matches) t = t < 0.5 ? 0 : 1;
 
-  for (const s of new Set([A, B])) if (s.tween) stepTween(s, now);
+  for (const s of new Set([A, B])) {
+    if (s.tween) stepTween(s, now);
+    if (s.id === 'her2' && mix.ms) drawMix(now);
+  }
 
   const f = {
     a: A.id, b: B.id, t, time: calm.matches ? 0 : now / 1000, scroll: scrollY * 0.35,
@@ -227,19 +234,43 @@ for (const [box, set] of [['#model-genes', MODEL_GENES], ['#need-genes', NEED_GE
 
 /* ---------- HER2 slider ---------- */
 
-// The slider drives the dots directly: no animation of its own, so they never lag behind it.
-function scatter() {
+// While the slider moves, the dots follow it directly. Once it stops, every swap that has begun
+// carries on to its end, so nothing is left hanging between two places and nothing turns back.
+function drawMix(now) {
   const s = section('her2');
-  if (!s.points) return;
-  const { mean, I } = moran(scatterPatches(s.points, s.order, view.mix, s.now.pos));
+  const left = mix.ms ? 1 - ease(clamp((now - mix.start) / mix.ms, 0, 1)) : 0;
+  if (!left) mix.ms = 0;
+  const { mean, I } = moran(placePatches(s.points, s.order, view.mix, mix.resting ? 0 : mix.dir, left, s.now.pos));
   renderer.upload('her2', s.now.pos, s.now.col);
   $('#mix-mean').textContent = mean.toFixed(2);
   $('#mix-moran').textContent = I.toFixed(2).replace('-', '−');
 }
+function settle() {
+  clearTimeout(mix.timer);
+  if (mix.resting) return;
+  finishSwaps(section('her2').points, mix.dir);
+  Object.assign(mix, { resting: true, start: performance.now(), ms: calm.matches ? 0 : 650 });
+}
 $('#mix').addEventListener('input', (e) => {
-  view.mix = e.target.value / 1000;
-  scatter();
+  const { points } = section('her2');
+  const v = (view.mix = e.target.value / 1000);
+  if (!points) return;
+  // A hand wobbles as it lets go, so only a move back of more than 1.5% counts as turning around.
+  const turned = v === 0 || v === 1 ? mix.dir !== (v ? 1 : -1) : (mix.far - v) * mix.dir > 0.015;
+  if (turned) mix.dir = -mix.dir;
+  mix.far = turned ? v : mix.dir * Math.max(mix.far * mix.dir, v * mix.dir);
+  if (turned || mix.resting) {
+    startSlide(points, v, mix.dir, mix.resting);
+    Object.assign(mix, { resting: false, start: performance.now(), ms: calm.matches ? 0 : 180 });
+  }
+  drawMix(performance.now());
+  clearTimeout(mix.timer);
+  if (calm.matches) {
+    settle();
+    drawMix(performance.now());
+  } else mix.timer = setTimeout(settle, 250);
 });
+$('#mix').addEventListener('change', settle);
 
 /* ---------- Volcano: names on the real genes ---------- */
 
