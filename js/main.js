@@ -86,9 +86,23 @@ function stepTween(s, now) {
 
 /* ---------- Frame loop ---------- */
 
-const mouse = { x: -9999, y: -9999, on: 0 };
+const mouse = { x: 0, y: 0, dx: 0, dy: 0, bx: 0, by: 0, seen: false };
 const shock = { x: 0, y: 0, at: -1e9 };
 let introAt = null;
+
+// How far the cursor is carrying dots right now: follows its speed, fades to nothing when it stops.
+function brush(now) {
+  const dt = clamp((now - (brush.last ?? now)) / 1000, 0.001, 0.05);
+  brush.last = now;
+  const speed = Math.hypot(mouse.dx, mouse.dy) / dt;
+  const pull = calm.matches || !speed ? 0 : (26 * (1 - Math.exp(-speed / 900))) / (speed * dt);
+  const follow = 1 - Math.exp(-dt * (speed ? 14 : 5));
+  mouse.bx += (mouse.dx * pull - mouse.bx) * follow;
+  mouse.by += (mouse.dy * pull - mouse.by) * follow;
+  mouse.dx = 0;
+  mouse.dy = 0;
+  return [mouse.bx, mouse.by];
+}
 
 const texts = $$('.copy, .intro');
 
@@ -111,7 +125,7 @@ function frame(now) {
     a: A.id, b: B.id, t, time: calm.matches ? 0 : now / 1000, scroll: scrollY * 0.35,
     line: moving ? tops[b] : H * 4, amp: Math.sin(Math.PI * clamp(p, 0, 1)) ** 0.5,
     stainA: A.stain, stainB: B.stain, wobble: calm.matches ? 0 : A.id === 'scans' ? 0.25 : 0.9,
-    mouse: [mouse.x, mouse.y], reach: Math.max(1, mouse.on * (A.id === 'top' ? 120 : 46)),
+    mouse: [mouse.x, mouse.y], brush: brush(now),
     shock: [shock.x, shock.y, calm.matches ? 99 : (now - shock.at) / 1000],
   };
   const ra = A.fig.getBoundingClientRect();
@@ -145,9 +159,14 @@ function frame(now) {
 /* ---------- Pointer: push the dots, or send a shock ---------- */
 
 addEventListener('pointermove', (e) => {
-  if (e.pointerType === 'mouse') Object.assign(mouse, { x: e.clientX, y: e.clientY, on: 1 });
+  if (e.pointerType !== 'mouse') return;
+  if (mouse.seen) {
+    mouse.dx += e.clientX - mouse.x;
+    mouse.dy += e.clientY - mouse.y;
+  }
+  Object.assign(mouse, { x: e.clientX, y: e.clientY, seen: true });
 });
-document.documentElement.addEventListener('pointerleave', () => { mouse.on = 0; });
+document.documentElement.addEventListener('pointerleave', () => { mouse.seen = false; });
 addEventListener('click', (e) => {
   if (!e.target.closest('a, button, input, label')) Object.assign(shock, { x: e.clientX, y: e.clientY, at: performance.now() });
 });
