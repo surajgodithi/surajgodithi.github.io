@@ -115,7 +115,7 @@ void main() {
     c.rgb *= 1. - (1. - glow) * smoothstep(5., 11., vPx) * (.16 * grain + .12 * smoothstep(.5, 1., r));
   }
   a *= c.a;
-  o = vec4(c.rgb * a, a * (1. - glow));
+  o = vec4(c.rgb * a, a * (1. - glow * .12)); // a touch of light where glowing dots overlap
 }`;
 
 function program(gl, vs, fs) {

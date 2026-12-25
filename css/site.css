@@ -43,7 +43,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5p
 main { position: relative; overflow-x: clip; }
 .stain { position: relative; color: var(--ink); min-height: 165vh; }
 .no-gl .stain { background: var(--ground); min-height: 0; }
-.no-gl .fig { display: none; }
+.no-gl .fig, .no-gl .slider, .no-gl .pad, .no-gl #scan-say { display: none; }
 #about { min-height: 100vh; }
 
 .stage {
@@ -118,8 +118,8 @@ h2 { font-size: clamp(2rem, 3.5vw, 3.5rem); line-height: 1.06; text-wrap: balanc
 .bars { margin: 6px 0 16px; }
 .bars p { font-size: 15px; margin-bottom: 8px; }
 .bar { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 3.2em; align-items: center; gap: 12px; padding: 4px 0; }
-.bar i { height: 16px; width: calc(var(--v) * 160%); background: #5b7dff; border-radius: 0 99px 99px 0; }
-.bar.hot i { background: #ff7a2e; }
+.bar i { height: 16px; width: calc(var(--v) * 160%); background: #6b83cf; border-radius: 0 99px 99px 0; }
+.bar.hot i { background: #dd8350; }
 .bar b { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* Two cells */
@@ -164,8 +164,8 @@ dd { font: 400 2.1rem/1.1 'Dela Gothic One', sans-serif; font-variant-numeric: t
 #tip b { display: block; font-size: 1.15em; }
 
 /* Scan game */
-#agent, #truth { position: absolute; }
-#agent { border: 3px solid var(--accent); transition: all .22s cubic-bezier(.2, .8, .3, 1); }
+#guess, #truth { position: absolute; }
+#guess { border: 3px solid var(--accent); transition: all .22s cubic-bezier(.2, .8, .3, 1); }
 #truth { border: 2px dashed #fff; }
 .pad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 460px; }
 .pad button { padding: 8px 4px; border-radius: 12px; }

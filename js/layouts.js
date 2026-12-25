@@ -114,8 +114,8 @@ export function cellsLayout(n, w, h, mode) {
   const r = rng(20261212);
   const u = Math.min(w / 6.6, h / 5.4);
   const dot = clamp(u / 118, 0.5, 1.1);
-  const blue = hex('#5b7dff');
-  const orange = hex('#ff7a2e');
+  const blue = hex('#6b83cf');
+  const orange = hex('#dd8350');
   const shift = [2.35, -1.3];
   const len = Math.hypot(...shift);
   const ux = shift[0] / len;
@@ -128,7 +128,7 @@ export function cellsLayout(n, w, h, mode) {
     base.push([0.62 * a, 0.5 * b - 0.12 * a]);
   }
   const at = ([x, y], s, c, al) => [w * 0.29 + x * u, h * 0.64 + y * u, s, c, al];
-  const out = base.map((p) => at(p, (4 + r() * 6) * dot, blue, 0.36));
+  const out = base.map((p) => at(p, (4 + r() * 6) * dot, blue, 0.62));
   for (let i = half; i < n; i++) {
     const p = base[i - half] || base[0];
     const along = p[0] * ux + p[1] * uy;
@@ -142,7 +142,7 @@ export function cellsLayout(n, w, h, mode) {
       const side = across * (0.9 + 0.35 * wake * along) + wake * 0.5 * Math.sin(along * 2.2);
       q = [p[0] + go * ux - (side - across) * uy, p[1] + go * uy + (side - across) * ux];
     }
-    out.push(at(q, (4 + r() * 6) * dot, orange, 0.4));
+    out.push(at(q, (4 + r() * 6) * dot, orange, 0.62));
   }
   return out;
 }
@@ -191,14 +191,14 @@ const swaps = (() => {
   return list.map((s) => [r(), s]).sort((a, b) => a[0] - b[0]).map((s) => s[1]);
 })();
 
-// place[k] = the square that original square k has moved to
-export function shuffleMap(amount) {
+// scattered[k] = the square that original square k ends up in when fully mixed
+const scattered = (() => {
   const at = Array.from({ length: GRID * GRID }, (_, i) => i);
-  swaps.slice(0, Math.round(amount * swaps.length)).forEach(([a, b]) => ([at[a], at[b]] = [at[b], at[a]]));
+  swaps.forEach(([a, b]) => ([at[a], at[b]] = [at[b], at[a]]));
   const place = [];
   at.forEach((k, square) => (place[k] = square));
-  return { place, values: at.map((k) => clumped[k]) };
-}
+  return place;
+})();
 
 // Global Moran's I, queen neighbours, row-standardised weights (as in the project).
 export function moran(values) {
@@ -226,7 +226,8 @@ export function moran(values) {
   return { mean: m, I: num / den };
 }
 
-export function patchLayout(n, w, h, amount) {
+// The map with every square in its own place, plus what the slider needs to move each dot.
+export function patchLayout(n, w, h) {
   const r = rng(14);
   const side = Math.min(w, h);
   const cell = side / GRID;
@@ -234,22 +235,46 @@ export function patchLayout(n, w, h, amount) {
   const y0 = (h - side) / 2;
   const per = Math.floor(n / (GRID * GRID));
   const k = Math.sqrt(per);
-  const { place } = shuffleMap(amount);
   const pale = hex('#8fa5d6');
   const tan = hex('#b8692a');
   const deep = hex('#4a200c');
-  return Array.from({ length: n }, (_, i) => {
+  const wait = clumped.map(() => r() * 0.5);
+  const points = Array.from({ length: n }, (_, i) => {
     const q = Math.floor(i / per) % (GRID * GRID);
     const j = i % per;
     const v = clumped[q];
-    const s = place[q];
+    const s = scattered[q];
     // Evenly spread points inside the square (an R2 sequence, started somewhere different each time)
     const jx = (q * 0.37 + j * 0.7548777) % 1;
     const jy = (q * 0.71 + j * 0.5698403) % 1;
     const c = v < 0.08 ? pale : mix(tan, deep, clamp(v * 1.15 - 0.1 + (r() - 0.5) * 0.25, 0, 1));
     const size = (cell / k) * (v < 0.08 ? 0.65 + r() * 0.4 : 1.15 + v * 0.6);
-    return [x0 + ((s % GRID) + jx) * cell, y0 + (((s / GRID) | 0) + jy) * cell, size, c, v < 0.08 ? 0.75 : 0.95];
+    const p = [x0 + ((q % GRID) + jx) * cell, y0 + (((q / GRID) | 0) + jy) * cell, size, c, v < 0.08 ? 0.75 : 0.95];
+    p.end = [x0 + ((s % GRID) + jx) * cell, y0 + (((s / GRID) | 0) + jy) * cell];
+    p.wait = wait[q] + r() * 0.12;
+    p.stain = v;
+    return p;
   });
+  return Object.assign(points, { x0, y0, cell, per });
+}
+
+// Put every dot exactly where the slider says, and measure the stain in each square as it stands.
+export function scatterPatches(points, order, amount, pos) {
+  const { x0, y0, cell, per } = points;
+  const map = new Array(GRID * GRID).fill(0);
+  order.forEach((k, i) => {
+    const p = points[k];
+    const t = clamp((amount - p.wait) / 0.38, 0, 1);
+    const e = t * t * (3 - 2 * t);
+    const x = p[0] + (p.end[0] - p[0]) * e;
+    const y = p[1] + (p.end[1] - p[1]) * e;
+    pos[i * 3] = x;
+    pos[i * 3 + 1] = y;
+    const gx = clamp(Math.floor((x - x0) / cell + 1e-6), 0, GRID - 1);
+    const gy = clamp(Math.floor((y - y0) / cell + 1e-6), 0, GRID - 1);
+    map[gy * GRID + gx] += p.stain / per;
+  });
+  return map;
 }
 
 /* ---------- Drug repurposing: the real volcano plot ---------- */

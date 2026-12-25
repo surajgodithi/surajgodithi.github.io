@@ -1,6 +1,6 @@
 import { createRenderer } from './gl.js';
 import {
-  flowOrder, pack, nameLayout, scatterLayout, cellsLayout, twoCellsLayout, patchLayout, shuffleMap, moran,
+  flowOrder, pack, nameLayout, scatterLayout, cellsLayout, twoCellsLayout, patchLayout, scatterPatches, moran,
   volcanoLayout, volcanoAt, newLesion, scanLayout, capsuleLayout,
 } from './layouts.js';
 
@@ -28,7 +28,7 @@ const sections = $$('.stain').map((el) => {
 });
 const section = (id) => sections.find((s) => s.id === id);
 
-const view = { pert: 'flow', mix: 0, lesion: newLesion(() => 0.62) };
+const view = { pert: 'flow', mix: $('#mix').value / 1000, lesion: newLesion(() => 0.62) };
 let genes = [];
 let renderer = null;
 let N = 0;
@@ -45,7 +45,7 @@ function points(id) {
     case 'top': return nameLayout(N, s.fig.getBoundingClientRect(), $('h1'));
     case 'pertflow': return cellsLayout(N, w, h, view.pert);
     case 'lung': return twoCellsLayout(N, $$('.cell', s.fig).map((c) => [c.offsetLeft + c.offsetWidth / 2, c.offsetTop + c.offsetHeight / 2, c.offsetWidth * 0.485]));
-    case 'her2': return patchLayout(N, w, h, view.mix);
+    case 'her2': return patchLayout(N, w, h);
     case 'repurposing': return volcanoLayout(genes, w, h);
     case 'scans': return scanLayout(N, w, h, view.lesion);
     default: return capsuleLayout(N, w, h);
@@ -57,6 +57,11 @@ function build(id) {
   const pts = points(id);
   s.order = flowOrder(pts);
   s.now = pack(pts, s.order);
+  if (id === 'her2') {
+    s.points = pts;
+    scatter();
+    return;
+  }
   s.tween = null;
   renderer.upload(id, s.now.pos, s.now.col);
 }
@@ -222,16 +227,18 @@ for (const [box, set] of [['#model-genes', MODEL_GENES], ['#need-genes', NEED_GE
 
 /* ---------- HER2 slider ---------- */
 
-function readMix() {
-  const { mean, I } = moran(shuffleMap(view.mix).values);
+// The slider drives the dots directly: no animation of its own, so they never lag behind it.
+function scatter() {
+  const s = section('her2');
+  if (!s.points) return;
+  const { mean, I } = moran(scatterPatches(s.points, s.order, view.mix, s.now.pos));
+  renderer.upload('her2', s.now.pos, s.now.col);
   $('#mix-mean').textContent = mean.toFixed(2);
   $('#mix-moran').textContent = I.toFixed(2).replace('-', '−');
 }
-readMix();
 $('#mix').addEventListener('input', (e) => {
-  view.mix = e.target.value / 100;
-  readMix();
-  change('her2', 420);
+  view.mix = e.target.value / 1000;
+  scatter();
 });
 
 /* ---------- Volcano: names on the real genes ---------- */
@@ -313,7 +320,7 @@ const ACTS = {
   short: (b) => resize(b, 1, 0.85),
 };
 function drawBoxes() {
-  place($('#agent'), box);
+  place($('#guess'), box);
   place($('#truth'), view.lesion);
 }
 function verdict(score) {
