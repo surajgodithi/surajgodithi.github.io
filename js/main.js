@@ -1,4 +1,5 @@
 import { createRenderer } from './gl.js';
+import { createSteps } from './steps.js';
 import {
   flowOrder, pack, nameLayout, scatterLayout, cellsLayout, twoCellsLayout, patchLayout, restPatches, startSlide, finishSwaps, placePatches, moran,
   volcanoLayout, volcanoAt, newLesion, scanLayout, capsuleLayout,
@@ -33,6 +34,7 @@ const view = { pert: 'flow', mix: $('#mix').value / 1000, lesion: newLesion(() =
 const mix = { resting: true, dir: 1, far: 0, start: 0, ms: 0, timer: 0 };
 let genes = [];
 let renderer = null;
+let steps = null;
 let N = 0;
 let W = 0;
 let H = 0;
@@ -117,6 +119,7 @@ const texts = $$('.copy, .intro');
 
 function frame(now) {
   requestAnimationFrame(frame);
+  steps.tick(now);
   const tops = sections.map((s) => s.el.getBoundingClientRect().top);
   let b = tops.findIndex((t) => t > 0 && t < H);
   const moving = b > 0;
@@ -152,13 +155,14 @@ function frame(now) {
   } else if (moving) introAt = null;
   renderer.draw(f);
 
-  A.fig.style.setProperty('--show', moving ? clamp(1 - p * 5, 0, 1) : 1);
-  if (moving) B.fig.style.setProperty('--show', clamp((p - 0.82) / 0.16, 0, 1));
   // The menu steps aside whenever text would pass behind it.
-  $('#bar').classList.toggle('away', texts.some((el) => {
+  const away = texts.some((el) => {
     const r = el.getBoundingClientRect();
     return r.top < 58 && r.bottom > 0;
-  }));
+  });
+  $('#bar').classList.toggle('away', away);
+  A.fig.style.setProperty('--show', moving ? clamp(1 - p * 5, 0, 1) : 1);
+  if (moving) B.fig.style.setProperty('--show', clamp((p - 0.82) / 0.16, 0, 1));
   const under = sections[Math.max(0, tops.findLastIndex((y) => y <= 34))];
   if (under !== frame.under) {
     frame.under = under;
@@ -416,8 +420,10 @@ async function start() {
   if (!calm.matches && scrollY < 10) introAt = performance.now();
   document.fonts.ready.then(() => build('top'));
 
+  steps = createSteps(sections.map((s) => s.el));
   let wait;
   addEventListener('resize', () => {
+    steps.realign();
     clearTimeout(wait);
     wait = setTimeout(() => {
       // Phones fire resize when the address bar hides; only a new width needs new layouts.
