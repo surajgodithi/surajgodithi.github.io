@@ -49,8 +49,8 @@ precision highp float;
 in vec3 aA, aB;
 in vec4 aCA, aCB;
 in vec2 aSeed;
-uniform vec2 uRes, uOffA, uOffB, uMouse;
-uniform float uDpr, uT, uTime, uWobble, uGrow, uReach;
+uniform vec2 uRes, uOffA, uOffB, uMouse, uBrush;
+uniform float uDpr, uT, uTime, uWobble, uGrow;
 uniform vec3 uShock;
 out vec4 vA, vB;
 out float vPx;
@@ -66,15 +66,14 @@ void main() {
   p += mid * 38. * vec2(sin(p.y * .011 + aSeed.x * 5.), cos(p.x * .011 + aSeed.y * 5.));
   p += uWobble * vec2(sin(uTime * .8 + aSeed.x * 40.), cos(uTime * .7 + aSeed.y * 40.));
 
-  vec2 q = p - uMouse;
-  float l = length(q) + .001;
-  float f = max(0., 1. - l / uReach);
-  p += q / l * f * f * uReach * .5;
+  // A moving cursor carries nearby dots along with it, each by a different amount
+  vec2 q = (p - uMouse) / 62.;
+  p += uBrush * exp(-dot(q, q)) * (.25 + aSeed.y);
 
   vec2 s = p - uShock.xy;
   float sl = length(s) + .001;
   float ring = exp(-pow((sl - uShock.z * 850.) / 70., 2.)) * exp(-uShock.z * 2.4);
-  p += s / sl * ring * 70.;
+  p += s / sl * ring * 34.;
 
   vPx = mix(aA.z, aB.z, t) * uDpr * uGrow;
   gl_PointSize = max(vPx, 1.);
@@ -220,7 +219,7 @@ export function createRenderer(canvas, n) {
       gl.uniform1f(u.uT, f.t);
       gl.uniform1f(u.uWobble, f.wobble);
       gl.uniform2f(u.uMouse, f.mouse[0], f.mouse[1]);
-      gl.uniform1f(u.uReach, f.reach);
+      gl.uniform2f(u.uBrush, f.brush[0], f.brush[1]);
       gl.uniform3f(u.uShock, f.shock[0], f.shock[1], f.shock[2]);
       gl.uniform2f(u.uGlow, f.stainA.glow, f.stainB.glow);
       gl.uniform2f(u.uHalo, f.stainA.halo, f.stainB.halo);
