@@ -41,13 +41,12 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5p
 #bar.home .me { opacity: 0; pointer-events: none; }
 
 main { position: relative; overflow-x: clip; }
-.stain { position: relative; color: var(--ink); min-height: 165vh; }
+.stain { position: relative; color: var(--ink); min-height: 100vh; }
+.stain:focus { outline: none; } /* focused only as the target of a menu link */
 .no-gl .stain { background: var(--ground); min-height: 0; }
 .no-gl .fig, .no-gl .slider, .no-gl .pad, .no-gl #scan-say { display: none; }
-#about { min-height: 100vh; }
 
 .stage {
-  position: sticky; top: 0;
   min-height: 100vh;
   padding: 72px max(20px, 3.4vw) 32px;
   display: grid;
@@ -190,7 +189,7 @@ dd { font: 400 2.1rem/1.1 'Dela Gothic One', sans-serif; font-variant-numeric: t
 /* Phones and narrow panes: the picture is a window at the top, the text is a sheet below it. */
 @media (max-width: 900px) {
   .stain { min-height: 0; }
-  .stage, .flip .stage, #lung .stage { position: static; display: block; min-height: 100vh; padding: 0; }
+  .stage, .flip .stage, #lung .stage { display: block; min-height: 100vh; padding: 0; }
   .fig, .flip .fig { height: 46vh; height: 46svh; margin: 0 20px; }
   .stage { display: flex !important; flex-direction: column; align-items: stretch !important; }
   .stage .fig { order: 1; margin-top: 64px; margin-bottom: 40px; flex: none; }
