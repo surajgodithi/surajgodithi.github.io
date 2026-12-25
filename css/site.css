@@ -213,7 +213,10 @@ dd { font: 400 2.1rem/1.1 'Dela Gothic One', sans-serif; font-variant-numeric: t
   .gene { font-size: 12px; }
   .pad button { font-size: 14.5px; }
 }
-@media (max-width: 600px) { .hero h1 { --tall: 2.1; } }
+@media (max-width: 600px) {
+  .hero h1 { --tall: 2.1; }
+  #bar .wide { display: none; } /* no room; it is still in About */
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
