@@ -45,8 +45,8 @@
 <section id="her2" class="stain ihc flip">
   <div class="stage">
     <div class="copy">
-      <h2>Same average, different tumor</h2>
-      <p class="lead">HER2 in breast tumors is patchy, and for some drugs the pattern matters, not only the amount. Can a model predict the patches from an ordinary H&amp;E slide?</p>
+      <h2>Predicting HER2 staining from H&amp;E slides</h2>
+      <p class="lead">HER2 in breast tumors is patchy, and some drugs depend on the pattern as well as the amount. Can a model predict the patches from an ordinary H&amp;E slide?</p>
       <div class="slider">
         <label for="mix">Scatter the patches</label>
         <input id="mix" type="range" min="0" max="1000" value="0" autocomplete="off">
@@ -66,7 +66,7 @@
 <section id="pertflow" class="stain if">
   <div class="stage">
     <div class="copy">
-      <h2>Every cell reacts differently</h2>
+      <h2>Predicting how cells respond to gene knockdowns</h2>
       <p class="lead">PertFlow predicts how a whole population of cells responds when you turn one gene down, including genes it never saw in training.</p>
       <div class="pick" role="group" aria-label="Which prediction to show">
         <button type="button" data-mode="start">Before</button>
@@ -93,9 +93,9 @@
 <section id="lung" class="stain pap flip">
   <div class="stage">
     <div class="copy">
-      <h2>Twenty hits, zero overlap</h2>
+      <h2>Searching for lung cancer drug targets</h2>
       <p class="lead">I fine-tuned Geneformer, a model of gene expression, on lung cancer cells, then deleted genes inside the model to see which ones pushed a malignant cell back toward normal.</p>
-      <p>None of its 20 significant hits was among the 21 genes that lung cancer cells selectively need to survive. The model reads a cell’s state well. Picking a drug target still takes causal data.</p>
+      <p>None of its 20 significant hits was among the 21 genes that lung cancer cells selectively need to survive. The model can tell malignant cells from normal ones, but that didn’t show which genes the cancer depends on.</p>
       <p class="say boxed" id="lung-say" aria-live="polite">Pick a gene to see the evidence behind it.</p>
       <p class="fine">9,008 malignant cells from 8 held-out patients. 299 genes tested.</p>
       <p class="links"><a href="https://github.com/surajgodithi/luad-target-discovery">Lung target discovery on GitHub</a></p>
@@ -110,7 +110,7 @@
 <section id="repurposing" class="stain tri">
   <div class="stage">
     <div class="copy">
-      <h2>The dots in their real places</h2>
+      <h2>Finding drugs for colorectal cancer</h2>
       <p class="lead">This is the actual data: 13,922 genes, compared between tumor and healthy tissue from the same 20 colorectal cancer patients.</p>
       <p>2,882 of them were clearly out of line. I matched that pattern against the Connectivity Map to find known compounds that push genes the opposite way.</p>
       <ul class="hits">
