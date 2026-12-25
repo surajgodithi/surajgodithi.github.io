@@ -198,10 +198,11 @@ dd { font: 400 2.1rem/1.1 'Dela Gothic One', sans-serif; font-variant-numeric: t
   .copy { max-width: none; padding: 22px 20px 72px; background: var(--ground); }
   .fine, .bars p, dt { font-size: 14.5px; }
 
-  .hero .stage { min-height: 100vh; min-height: 100svh; padding: 76px 20px 34px; }
+  .hero .stage { min-height: 100vh; min-height: 100svh; padding: 76px 20px 0; }
   .hero .stage .fig { margin: 0; height: auto; }
   .hero h1 { font-size: 20.6vw; transform: scaleY(var(--tall)); transform-origin: top; margin-bottom: calc(40.4vw * (var(--tall) - 1)); --tall: 1.5; }
-  .intro { grid-template-columns: minmax(0, 1fr); }
+  /* A solid sheet, like .copy, so dots leaving the name pass behind the text */
+  .intro { grid-template-columns: minmax(0, 1fr); margin: 0 -20px; padding: 26px 20px 34px; background: linear-gradient(transparent, var(--ground) 24px); }
 
   .cell { width: min(58%, 40svh); padding: 5%; gap: 6px; }
   .cell p { font-size: 13px; }
